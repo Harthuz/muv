@@ -186,7 +186,7 @@ const fill_covers={label:'Completar pôsteres e dados',hint:'Busca no catálogo 
 /* ---------- dados iniciais (Notion) ---------- */
 const SEED=JSON.parse(document.getElementById('seed').textContent);
 
-App.init({id:'muv',collection:'movies',otherCollection:'books',otherApp:'Libra',otherNounPl:'livros',storageKey:'muv_filmes_v1',version:'2.1',
+App.init({id:'muv',collection:'movies',otherCollection:'books',otherApp:'Libra',otherNounPl:'livros',storageKey:'muv_filmes_v1',version:'2.1.1',
   title:'Muv',libLabel:'Filmes',noun:'filme',Noun:'Filme',nounPl:'filmes',searchPlaceholder:'Título, diretor, gênero, tema…',
   libIcon:'<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v18M16 3v18M4 8h4M4 13h4M4 18h4M16 8h4M16 13h4M16 18h4"/></svg>',
   normal,seed:()=>SEED.map(normal),legacy,mkey,card,row,homeHTML,heroHTML,fichaHTML,actions,formHTML,fill,read,toCSV,fromCSV,settingsTop,settingsExtra,bindSettings,fill_covers,

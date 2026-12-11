@@ -39,7 +39,7 @@ function renderHome(){const h=new Date().getHours();C.$('hello').textContent=h<5
 function render(){renderHome();renderLib();if(C.tab==='settings')renderSettings()}
 
 /* ---------- detalhe ---------- */
-function openDetail(id,tab){const m=byId(id);if(!m)return;current=id;detailTab=tab||((m.posts||[]).length?'posts':'ficha');drawDetail();C.openPage(C.$('page-detail'))}
+function openDetail(id,tab){const m=byId(id);if(!m)return;current=id;detailTab=tab||((m.posts||[]).length?'posts':'ficha');drawDetail();const pg=C.$('page-detail');if(!pg.classList.contains('open'))C.openPage(pg)}
 function drawDetail(){const m=byId(current);if(!m)return;C.$('dTitle').textContent=m.title;const n=(m.posts||[]).length;
   const acts=cfg.actions(m);
   C.$('detail').innerHTML=cfg.heroHTML(m)+`<div class="actions">${acts.map((a,i)=>`<button class="btn sm ${a.primary?'primary':''}" data-a="${i}">${a.icon||''}${esc(a.label)}</button>`).join('')}</div>
@@ -104,8 +104,8 @@ async function importFile(f){const head=new Uint8Array(await f.slice(0,4).arrayB
       await C.idb.put(id,meta?.mime&&b.type!==meta.mime?new Blob([b],{type:meta.mime}):b);n++}C.toast(n+' mídias restauradas…')}
   let msg;if(mode==='alt'){items=inc;msg=`Importação concluída: ${items.length} ${cfg.nounPl}.`}
   else{let add=0,upd=0;for(const m of inc){const i=items.findIndex(x=>x.id===m.id||cfg.mkey(x)===cfg.mkey(m));if(i<0){items.push(m);add++;continue}
-      const old=items[i],mg={...old};for(const[k,v]of Object.entries(m)){if(['id','added','posts'].includes(k))continue;if(Array.isArray(v)?v.length:(v!==''&&v!==0&&v!==false&&v!=null))mg[k]=v}
-      if(m.status&&m.status!==old.status)mg.status=m.status;const ps=[...(old.posts||[])];for(const p of m.posts||[])if(!ps.some(x=>x.id===p.id))ps.push(p);mg.posts=ps;items[i]=cfg.normal(mg);upd++}
+      const old=items[i],mg={...old};for(const[k,v]of Object.entries(m)){if(['id','added','posts','sessions'].includes(k))continue;if(Array.isArray(v)?v.length:(v!==''&&v!==0&&v!==false&&v!=null))mg[k]=v}
+      if(m.status&&m.status!==old.status)mg.status=m.status;const ps=[...(old.posts||[])];for(const p of m.posts||[])if(!ps.some(x=>x.id===p.id))ps.push(p);mg.posts=ps;if(old.sessions||m.sessions){const ss=[...(old.sessions||[])];for(const x of m.sessions||[])if(!ss.some(y=>y.id===x.id))ss.push(x);mg.sessions=ss}items[i]=cfg.normal(mg);upd++}
     msg=`${add} adicionados, ${upd} atualizados.`}
   save();render();sweep();setTimeout(()=>C.toast(msg),media?1200:0)}
 async function sweep(){try{const keep=new Set(items.flatMap(m=>(m.posts||[]).flatMap(p=>(p.media||[]).map(x=>x.id))));for(const k of await C.idb.keys())if(!keep.has(k))await C.idb.del(k)}catch{}}
@@ -115,7 +115,7 @@ async function fillCovers(){if(filling)return;const fc=cfg.fill_covers,missing=i
   try{for(let i=0;i<missing.length;i++){if(i%3===0)C.toast(`Buscando ${i+1}/${missing.length}…`);const cur=byId(missing[i].id);if(cur&&await fc.run(cur)){found++;save()}if(i%5===4)render();await new Promise(r=>setTimeout(r,180))}}
   finally{filling=false;render()}C.toast(`${found} encontrados; ${missing.length-found} sem correspondência.`)}
 
-const api={get items(){return items},save,render,openDetail,openForm,byId,goLib:()=>C.showTab('lib'),
+const api={get items(){return items},save,render,openDetail,refreshDetail:()=>{if(C.$('page-detail').classList.contains('open'))drawDetail()},get currentId(){return current},openForm,byId,goLib:()=>C.showTab('lib'),
   setFilter(k,v){for(const f of cfg.filters)filters[f.k].clear();if(k)filters[k].add(v);C.showTab('lib')}};
 
 function init(c){cfg=c;C.init(c);shell();for(const f of cfg.filters)filters[f.k]=new Set();sortBy=C.ls.get(cfg.id+'_sort',cfg.sorts[0][0]);viewMode=C.ls.get(cfg.id+'_view','grid');
