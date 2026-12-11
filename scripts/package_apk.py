@@ -1,4 +1,7 @@
+"""Monta o APK sem aapt2: manifesto e recursos binários, ícones e zip alinhado."""
 import struct, zipfile, io, sys
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent.parent
 from PIL import Image, ImageDraw
 
 OUT = sys.argv[1]
@@ -181,7 +184,7 @@ def fg():
     return im.resize((432, 432), Image.LANCZOS)
 
 L, F = legacy(), fg()
-L.save("/home/claude/acervo/android/icon_muv.png")
+L.save(ROOT / "docs" / "icon.png")
 
 # ---------- zip (aligned) ----------
 entries = [
@@ -192,7 +195,7 @@ entries = [
     ("res/drawable/ic_fg.png", png(F), False),
     ("res/drawable-v26/ic_launcher.xml", ADAPTIVE, True),
     ("assets/index.html", open(HTML, "rb").read(), True),
-    ("assets/migrate.html", open("/home/claude/acervo/android/migrate.html", "rb").read(), True),
+    ("assets/migrate.html", open(ROOT / "android" / "migrate.html", "rb").read(), True),
 ]
 with zipfile.ZipFile(OUT, "w") as z:
     for name, data, deflate in entries:

@@ -1,6 +1,16 @@
-﻿build/keys/
+# chave de assinatura: nunca versionar
+keys/
 *.pem
-*.apk
-*.zip
+
+# gerados
+dist/
+build/
+__pycache__/
+
+# backups e exports pessoais
 backup-*.json
+backup-*.zip
 *-planilha-*.csv
+
+# arquivos da organização antiga
+_antigos/

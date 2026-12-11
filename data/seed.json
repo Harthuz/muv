@@ -1,0 +1,308 @@
+[
+ {
+  "id": "notion-1",
+  "title": "Manace II Society",
+  "original": "Menace II Society",
+  "directors": [
+   "Albert Hughes",
+   "Allen Hughes"
+  ],
+  "release": "1993",
+  "runtime": 97,
+  "genres": [
+   "Crime",
+   "Drama"
+  ],
+  "poster": "",
+  "overview": "",
+  "status": "Assistido",
+  "watched": "2026-10-03",
+  "planned": "",
+  "where": "Jellyfin",
+  "withWhom": "Sozinho",
+  "rewatch": false,
+  "favorite": false,
+  "recommend": true,
+  "wantRewatch": true,
+  "pace": "Moderado",
+  "tone": [
+   "Emocional",
+   "Realista",
+   "Reflexivo",
+   "Violento"
+  ],
+  "themes": [
+   "Classe social",
+   "Crime",
+   "Raça",
+   "Sociedade"
+  ],
+  "highlights": [
+   "Cinema negro",
+   "Final marcante",
+   "Personagens fortes"
+  ],
+  "language": "Inglês",
+  "country": "EUA",
+  "type": "Filme",
+  "notes": "O filme é bem amarrado e não tem final feliz. Ele conta uma realidade cruel, onde as ações têm consequências reais, como na vida real, diferente de uma história de filme. Eu gostei dessa característica de ser cru. Eu chorei no final dele e ao longo dele, também com algumas reflexões, principalmente do pai do cara, que é muçulmano",
+  "tmdbId": "",
+  "itunesId": "",
+  "added": "2026-12-08T17:40:00.000Z",
+  "posts": []
+ },
+ {
+  "id": "notion-2",
+  "title": "A Man Called Otto",
+  "original": "",
+  "directors": [
+   "Marc Forster"
+  ],
+  "release": "2022",
+  "runtime": 126,
+  "genres": [
+   "Comédia",
+   "Drama"
+  ],
+  "poster": "",
+  "overview": "",
+  "status": "Assistido",
+  "watched": "2026-11-02",
+  "planned": "",
+  "where": "Netflix",
+  "withWhom": "Família",
+  "rewatch": false,
+  "favorite": false,
+  "recommend": true,
+  "wantRewatch": true,
+  "pace": "Moderado",
+  "tone": [
+   "Emocional",
+   "Melancólico",
+   "Reflexivo"
+  ],
+  "themes": [
+   "Família",
+   "Relacionamentos"
+  ],
+  "highlights": [
+   "Diálogo forte",
+   "Personagens fortes",
+   "Trilha sonora"
+  ],
+  "language": "Inglês",
+  "country": "EUA",
+  "type": "Filme",
+  "notes": "O filme é bem direto no que diz respeito ao tema de suicídio, porém ele vem com uma pontada muito forte. Ali no final do filme as relações vão se estreitando e as coisas começam a trabalhar em conjunto, o que faz a gente se emocionar ainda mais com o final. Gostei muito, chorei muito.",
+  "tmdbId": "",
+  "itunesId": "",
+  "added": "2026-12-08T17:40:00.000Z",
+  "posts": []
+ },
+ {
+  "id": "notion-3",
+  "title": "Noite Infeliz",
+  "original": "Violent Night",
+  "directors": [
+   "Tommy Wirkola"
+  ],
+  "release": "2025",
+  "runtime": 112,
+  "genres": [
+   "Natal"
+  ],
+  "poster": "",
+  "overview": "",
+  "status": "Assistido",
+  "watched": "2026-11-29",
+  "planned": "",
+  "where": "Jellyfin",
+  "withWhom": "Sozinho",
+  "rewatch": false,
+  "favorite": false,
+  "recommend": true,
+  "wantRewatch": false,
+  "pace": "Rápido",
+  "tone": [
+   "Emocional",
+   "Engraçado",
+   "Tenso",
+   "Violento"
+  ],
+  "themes": [
+   "Família"
+  ],
+  "highlights": [
+   "Trilha sonora"
+  ],
+  "language": "Inglês",
+  "country": "EUA",
+  "type": "Filme",
+  "notes": "Dá para se entreter e se emocionar",
+  "tmdbId": "",
+  "itunesId": "",
+  "added": "2026-12-08T17:40:00.000Z",
+  "posts": []
+ },
+ {
+  "id": "notion-4",
+  "title": "O Exorcista",
+  "original": "The Exorcist",
+  "directors": [
+   "William Friedkin"
+  ],
+  "release": "1973",
+  "runtime": 122,
+  "genres": [
+   "Católico",
+   "Terror"
+  ],
+  "poster": "",
+  "overview": "",
+  "status": "Assistido",
+  "watched": "2026-12-02",
+  "planned": "",
+  "where": "Jellyfin",
+  "withWhom": "Sozinho",
+  "rewatch": false,
+  "favorite": false,
+  "recommend": true,
+  "wantRewatch": false,
+  "pace": "Lento",
+  "tone": [
+   "Nojento",
+   "Sombrio",
+   "Tenso",
+   "Violento"
+  ],
+  "themes": [
+   "Exorcismo",
+   "Processão"
+  ],
+  "highlights": [
+   "Diálogo forte",
+   "Final marcante",
+   "Personagens fortes",
+   "Trilha sonora",
+   "Visual marcante"
+  ],
+  "language": "Inglês",
+  "country": "EUA",
+  "type": "Filme",
+  "notes": "Ele tem uma progressão lenta e o terror dele não é tão aterrorizante porém é um clássico e é muito bem atuado dirigido e a trilha sonora é muito boa digna de um clássico",
+  "tmdbId": "",
+  "itunesId": "",
+  "added": "2026-12-08T17:40:00.000Z",
+  "posts": []
+ },
+ {
+  "poster": "",
+  "overview": "",
+  "status": "Quero ver",
+  "watched": "",
+  "rewatch": false,
+  "favorite": false,
+  "recommend": false,
+  "wantRewatch": false,
+  "pace": "",
+  "tone": [],
+  "themes": [],
+  "highlights": [],
+  "language": "Inglês",
+  "country": "EUA",
+  "type": "Filme",
+  "notes": "",
+  "tmdbId": "",
+  "itunesId": "",
+  "added": "2026-12-08T17:40:00.000Z",
+  "original": "",
+  "id": "plan-rocky",
+  "title": "Rocky",
+  "directors": [
+   "John G. Avildsen"
+  ],
+  "release": "1976",
+  "runtime": 120,
+  "genres": [
+   "Drama",
+   "Esporte"
+  ],
+  "planned": "2026-12-10",
+  "withWhom": "Amigos",
+  "posts": []
+ },
+ {
+  "poster": "",
+  "overview": "",
+  "status": "Quero ver",
+  "watched": "",
+  "rewatch": false,
+  "favorite": false,
+  "recommend": false,
+  "wantRewatch": false,
+  "pace": "",
+  "tone": [],
+  "themes": [],
+  "highlights": [],
+  "language": "Inglês",
+  "country": "EUA",
+  "type": "Filme",
+  "notes": "",
+  "tmdbId": "",
+  "itunesId": "",
+  "added": "2026-12-08T17:40:00.000Z",
+  "original": "",
+  "id": "plan-rocky2",
+  "title": "Rocky II",
+  "directors": [
+   "Sylvester Stallone"
+  ],
+  "release": "1979",
+  "runtime": 119,
+  "genres": [
+   "Drama",
+   "Esporte"
+  ],
+  "planned": "2026-12-11",
+  "withWhom": "Amigos",
+  "posts": []
+ },
+ {
+  "poster": "",
+  "overview": "",
+  "status": "Quero ver",
+  "watched": "",
+  "rewatch": false,
+  "favorite": false,
+  "recommend": false,
+  "wantRewatch": false,
+  "pace": "",
+  "tone": [],
+  "themes": [],
+  "highlights": [],
+  "language": "Inglês",
+  "country": "EUA",
+  "type": "Filme",
+  "notes": "",
+  "tmdbId": "",
+  "itunesId": "",
+  "added": "2026-12-08T17:40:00.000Z",
+  "original": "",
+  "id": "plan-soul",
+  "title": "Soul",
+  "directors": [
+   "Pete Docter",
+   "Kemp Powers"
+  ],
+  "release": "2020",
+  "runtime": 100,
+  "genres": [
+   "Animação",
+   "Família",
+   "Comédia"
+  ],
+  "planned": "2026-12-12",
+  "withWhom": "",
+  "posts": []
+ }
+]
