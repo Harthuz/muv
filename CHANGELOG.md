@@ -11,4 +11,4 @@
 ## v2.0.0 — 2026-12-10
 - Interface mobile, tela inicial com o último filme, próximas sessões e estatísticas.
 - Busca de filmes e séries no TMDB ou no iTunes.
-- Colunas do Notion, postagens com mídia, backup JSON, ZIP e CSV no mesmo formato do Libra.
+- Ficha completa (com quem, onde, ritmo, tom, temas), postagens com mídia, backup JSON, ZIP e CSV no mesmo formato do Libra.

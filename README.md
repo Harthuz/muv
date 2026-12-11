@@ -1,114 +1,164 @@
+<div align="center">
+
+<img src="docs/icon.png" width="96" alt="Ícone do Muv">
+
 # Muv
 
-Diário pessoal de filmes e séries para Android. Funciona offline, segue as colunas do banco de dados do Notion e permite fazer postagens com texto, foto, vídeo e áudio em cada título. Os dados fixos de cada título (diretor, duração, ano…) vêm do TMDB ou do iTunes.
+**Seu diário de filmes e séries, no bolso.**
 
-<p>
-  <img src="docs/screenshots/inicio.png" width="220" alt="Tela inicial">
-  <img src="docs/screenshots/detalhe.png" width="220" alt="Ficha do filme">
-  <img src="docs/screenshots/novo-filme.png" width="220" alt="Busca no catálogo">
-</p>
+Registre o que assistiu, com quem e onde, planeje as próximas sessões e guarde impressões em texto, foto, vídeo e áudio.
 
-## Funcionalidades
+![Android 7+](https://img.shields.io/badge/Android-7%2B-353b47?style=flat-square&logo=android&logoColor=white)
+![Versão](https://img.shields.io/badge/vers%C3%A3o-2.1.1-353b47?style=flat-square)
+![Offline](https://img.shields.io/badge/funciona-offline-5f7a5c?style=flat-square)
+![TMDB](https://img.shields.io/badge/dados-TMDB%20%C2%B7%20iTunes-b48a3c?style=flat-square)
 
-- **Tela inicial**: mostra o último título assistido (com quando, com quem, onde e a impressão) e as próximas sessões planejadas, com aviso de hoje, amanhã ou se a data já passou. Também tem os títulos que você está assistindo e estatísticas:
-  - assistidos, no ano e no mês
-  - horas de tela
-  - quantos você recomendaria
-  - companhia, gênero e plataforma mais comuns
-- **Busca no catálogo** de filmes **e séries**: preenche diretor ou criador, duração, ano, temporadas, gêneros, idioma, país, pôster e sinopse.
-  - Com uma chave do [TMDB](https://www.themoviedb.org/settings/api), que é gratuita, os dados são completos e em português.
-  - Sem chave, a busca usa o iTunes: primeiro a loja brasileira, depois a americana.
-- **Campos do Notion**: Com quem, Data assistida, Diretor / Criador, Década, Favorito, Gostaria de rever, Gêneros, Idioma original, Impressão, Onde assisti, País, Recomendaria, Ritmo, Status, Tags IA, Temas, Tipo e Tom.
-- **Status**: Assistido, Assistindo, Quero ver (com data planejada) e Abandonado. O botão **Assisti** registra a sessão.
-- **Postagens**: em cada título, com texto, fotos, vídeos e áudio, que pode ser anexado ou gravado na hora.
-- **Acervo**: busca, filtros (status, tipo, ano, gênero, com quem, onde, tom, marcações), ordenações, galeria ou lista.
-- **Backup**:
-  - JSON com dados e postagens em texto
-  - ZIP completo, com as mídias
-  - CSV com as colunas do Notion mais sinopse e postagens, pronto para IA ou para reimportar no Notion
-  - importação direta do CSV exportado do Notion
-- **Compatível com o **Libra****: os dois apps usam o mesmo formato de backup e o mesmo núcleo de código.
-- Tema claro e escuro, que segue o sistema.
+[**Baixar APK**](../../releases/latest) · [Novidades](CHANGELOG.md) · [Como gerar](#-como-gerar)
 
-| Acervo | Ficha (escuro) | Início (escuro) | Ajustes |
-|---|---|---|---|
-| <img src="docs/screenshots/acervo.png" width="170"> | <img src="docs/screenshots/detalhe-escuro.png" width="170"> | <img src="docs/screenshots/inicio-escuro.png" width="170"> | <img src="docs/screenshots/ajustes.png" width="170"> |
+<br>
 
-## Instalação
+<img src="docs/screenshots/inicio.png" width="230" alt="Tela inicial">&nbsp;&nbsp;
+<img src="docs/screenshots/detalhe.png" width="230" alt="Ficha do filme">&nbsp;&nbsp;
+<img src="docs/screenshots/novo-filme.png" width="230" alt="Busca no catálogo">
 
-1. Gere o APK (veja abaixo) ou use um APK já gerado.
-2. Copie o arquivo para o celular, abra e permita **instalar apps desconhecidos**.
-3. Para usar o TMDB, abra Ajustes → Catálogo, cole a chave da API ou o token de leitura e toque em **Testar**.
+</div>
 
-Funciona do Android 7 (API 24) em diante.
+---
 
-**Atualizar:** instale o APK novo por cima, sem desinstalar. Desinstalar apaga os dados. O APK precisa ser assinado com a mesma chave da versão instalada.
+## ✦ Destaques
 
-## Estrutura
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 🏠 Tela inicial
+O último título assistido, com quando, com quem e onde. Logo abaixo ficam as **próximas sessões**, com aviso de *hoje*, *amanhã* ou *passou*, e as estatísticas: assistidos no ano e no mês, horas de tela, companhia e plataforma mais comuns.
+
+</td>
+<td width="50%" valign="top">
+
+### 🔎 Catálogo automático
+Você busca **filmes e séries** pelo título e o app preenche diretor ou criador, duração, ano, temporadas, gêneros, idioma, país, pôster e sinopse. Os dados vêm do **TMDB** (completos e em português) ou do **iTunes** (sem cadastro).
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### 📝 Postagens
+Cada título tem uma linha do tempo com **texto, fotos, vídeos e áudio**, que pode ser gravado na hora. É bom para guardar a impressão logo depois da sessão.
+
+</td>
+<td valign="top">
+
+### 🗂️ Ficha completa
+Status (assistido, assistindo, quero ver, abandonado), data, com quem, onde, ritmo, tom, temas, tags, favorito, recomendaria, gostaria de rever e impressão.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### 🧭 Acervo
+Galeria ou lista, busca em tudo (até nas postagens), filtros por status, tipo, ano, gênero, companhia, plataforma, tom e marcações, e várias ordenações.
+
+</td>
+<td valign="top">
+
+### 💾 Seus dados, sempre com você
+Tudo fica no aparelho. Você pode exportar em **JSON**, num **ZIP com as mídias** ou numa **planilha CSV** pronta para análise com IA. O backup é compatível com o **Libra**.
+
+</td>
+</tr>
+</table>
+
+## 📱 Telas
+
+| Acervo | Ficha · escuro | Início · escuro | Ajustes |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/acervo.png" width="180"> | <img src="docs/screenshots/detalhe-escuro.png" width="180"> | <img src="docs/screenshots/inicio-escuro.png" width="180"> | <img src="docs/screenshots/ajustes.png" width="180"> |
+
+## 🚀 Instalação
+
+1. Baixe o `Muv-x.y.z.apk` em [**Releases**](../../releases/latest).
+2. Abra o arquivo no celular e permita **instalar apps desconhecidos**.
+3. *(Opcional)* Em **Ajustes → Catálogo**, cole sua chave gratuita do [TMDB](https://www.themoviedb.org/settings/api) e toque em **Testar**.
+
+> [!TIP]
+> Para atualizar, instale o APK novo **por cima** do antigo. Desinstalar apaga os dados do aparelho.
+
+## 🔒 Privacidade
+
+- Os registros ficam no `localStorage` e as mídias no `IndexedDB` do próprio aparelho. Não há conta nem servidor.
+- A internet só é usada para buscar no catálogo (`api.themoviedb.org` e `itunes.apple.com`) e para carregar pôsteres.
+- A chave do TMDB fica salva só no aparelho.
+
+## 🛠 Como gerar
+
+<details>
+<summary><b>Requisitos e comandos</b></summary>
+
+<br>
+
+**Requisitos:** Python 3.10+ (`pip install pillow cryptography`), JDK 17+ e, para o APK, o `android.jar` (API 34) e o `d8` do Android SDK.
+
+```bash
+# versão web (abre em qualquer navegador)
+python scripts/build.py
+
+# versão web + APK assinado
+export ANDROID_JAR=/caminho/android-34/android.jar
+export D8=/caminho/build-tools/34.0.0/d8      # ou: export DX_JAR=/caminho/dx.jar
+python scripts/build.py --apk
+```
+
+No Windows (PowerShell), use `$env:ANDROID_JAR = "..."`. O resultado fica em `dist/`.
+
+> [!IMPORTANT]
+> A chave de assinatura fica em `keys/`, fora do Git. Um APK assinado com outra chave **não instala por cima** da versão atual. Guarde uma cópia dela em lugar seguro.
+
+</details>
+
+<details>
+<summary><b>Estrutura do projeto</b></summary>
+
+<br>
 
 ```
 muv/
 ├── src/
-│   ├── core/            # núcleo compartilhado com o Libra
-│   │   ├── core.css     # tema e componentes mobile
-│   │   ├── core.js      # navegação, postagens, mídia (IndexedDB), ZIP, CSV
-│   │   └── shell.js     # estrutura do app: abas, acervo, ficha, formulário, ajustes
-│   └── muv.js           # regras do Muv: campos do Notion, TMDB/iTunes, tela inicial, CSV
-├── data/seed.json       # registros iniciais (importados do Notion), usados só na primeira abertura
-├── android/
-│   ├── MainActivity.java  # WebView, ponte HTTP (sem bloqueio de CORS), arquivos, microfone, migração
-│   └── migrate.html       # copia os dados da versão 1.x (origem file://)
-├── scripts/
-│   ├── build.py         # gera dist/muv.html e, com --apk, dist/Muv.apk
-│   ├── package_apk.py   # manifesto e recursos binários, ícones, zip alinhado
-│   └── sign_v2.py       # assinatura APK v2
+│   ├── core/              núcleo compartilhado com o Libra
+│   │   ├── core.css       tema e componentes mobile
+│   │   ├── core.js        navegação, postagens, mídia, ZIP, CSV
+│   │   └── shell.js       abas, acervo, ficha, formulário, ajustes
+│   └── muv.js             campos, catálogo TMDB/iTunes, tela inicial
+├── data/seed.json         registros iniciais (só na primeira abertura)
+├── android/               WebView nativo, ponte de rede e arquivos, migração
+├── scripts/               build.py · package_apk.py · sign_v2.py
 ├── docs/screenshots/
-├── dist/                # gerado (fora do Git)
-└── keys/                # chave de assinatura (fora do Git)
+├── dist/                  gerado (fora do Git)
+└── keys/                  chave de assinatura (fora do Git)
 ```
 
-## Como gerar
+</details>
 
-Requisitos: Python 3.10+ com `pillow` e `cryptography`, e o JDK 17+.
+<details>
+<summary><b>Formato do backup</b></summary>
 
-```bash
-pip install pillow cryptography
-
-# só a versão web (abre em qualquer navegador)
-python scripts/build.py
-
-# versão web + APK
-export ANDROID_JAR=/caminho/para/android-34/android.jar
-export D8=/caminho/para/build-tools/34.0.0/d8     # ou: export DX_JAR=/caminho/para/dx.jar
-python scripts/build.py --apk
-```
-
-No Windows (PowerShell), troque `export X=...` por `$env:X = "..."`.
-
-A chave de assinatura fica em `keys/`. Se a pasta estiver vazia, o script cria uma chave nova, mas um APK com chave nova **não instala por cima** da versão atual. Guarde a chave fora do repositório.
-
-## Dados e privacidade
-
-- Tudo fica no aparelho: os registros no `localStorage` e as mídias no `IndexedDB`. A chave do TMDB também fica só no aparelho.
-- No APK, as consultas ao catálogo passam pelo Android e só vão para `api.themoviedb.org` e `itunes.apple.com`.
-- `data/seed.json` traz suas impressões importadas do Notion. Se o repositório for público, elas ficam visíveis. Deixe o repositório privado ou esvazie o arquivo (`[]`).
-
-### Formato do backup
+<br>
 
 ```json
 {
   "format": "acervo-pessoal",
   "version": 2,
   "app": "muv",
-  "exportedAt": "2026-12-11T16:40:00.000Z",
   "movies": [
     {
-      "id": "…", "title": "O Exorcista", "original": "The Exorcist", "type": "Filme", "release": "1973",
-      "directors": ["William Friedkin"], "runtime": 122, "genres": ["Terror"], "language": "Inglês", "country": "EUA",
-      "status": "Assistido", "watched": "2026-12-02", "planned": "", "withWhom": "Sozinho", "where": "Jellyfin",
-      "favorite": false, "recommend": true, "wantRewatch": false, "rewatch": false, "pace": "Lento",
-      "tone": ["Sombrio"], "themes": ["Exorcismo"], "highlights": ["Trilha sonora"], "notes": "…",
-      "posts": [{ "id": "…", "at": "2026-12-11T13:40", "text": "…", "media": [] }]
+      "title": "O Exorcista", "original": "The Exorcist", "type": "Filme", "release": "1973",
+      "directors": ["William Friedkin"], "runtime": 122, "genres": ["Terror"],
+      "status": "Assistido", "watched": "2026-12-02", "withWhom": "Sozinho", "where": "Jellyfin",
+      "recommend": true, "pace": "Lento", "tone": ["Sombrio"], "notes": "…",
+      "posts": [{ "at": "2026-12-11T13:40", "text": "…", "media": [] }]
     }
   ]
 }
@@ -116,6 +166,8 @@ A chave de assinatura fica em `keys/`. Se a pasta estiver vazia, o script cria u
 
 O backup completo (`.zip`) traz esse `backup.json` e as mídias em `media/<id>`. O Libra usa o mesmo formato, mas guarda a lista em `books`.
 
-## Versões
+</details>
 
-Veja o [CHANGELOG](CHANGELOG.md). Os APKs ficam em [Releases](../../releases).
+---
+
+<div align="center"><sub>Feito para uso pessoal · irmão do <b>Libra</b>, o diário de leituras</sub></div>
