@@ -115,3 +115,7 @@ A chave de assinatura fica em `keys/`. Se a pasta estiver vazia, o script cria u
 ```
 
 O backup completo (`.zip`) traz esse `backup.json` e as mídias em `media/<id>`. O Libra usa o mesmo formato, mas guarda a lista em `books`.
+
+## Versões
+
+Veja o [CHANGELOG](CHANGELOG.md). Os APKs ficam em [Releases](../../releases).

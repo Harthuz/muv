@@ -40,7 +40,7 @@ def strpool(strings, utf8=False):
 RID_LAUNCHER = 0x7f010000
 RID_FG = 0x7f010001
 
-manifest = ("manifest", [("versionCode", T_DEC, 4), ("versionName", T_STR, "2.1")], [
+manifest = ("manifest", [("versionCode", T_DEC, 5), ("versionName", T_STR, "2.1.1")], [
     ("uses-sdk", [("minSdkVersion", T_DEC, 24), ("targetSdkVersion", T_DEC, 34)], []),
     ("uses-permission", [("name", T_STR, "android.permission.INTERNET")], []),
     ("uses-permission", [("name", T_STR, "android.permission.RECORD_AUDIO")], []),
