@@ -1,0 +1,6 @@
+﻿build/keys/
+*.pem
+*.apk
+*.zip
+backup-*.json
+*-planilha-*.csv
