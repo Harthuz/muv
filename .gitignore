@@ -7,6 +7,9 @@ dist/
 build/
 __pycache__/
 
+# dados pessoais (acervo inicial do app)
+data/seed.json
+
 # backups e exports pessoais
 backup-*.json
 backup-*.zip

@@ -17,9 +17,9 @@ Registre o que assistiu, com quem e onde, planeje as próximas sessões e guarde
 
 <br>
 
-<img src="docs/screenshots/inicio.png" width="230" alt="Tela inicial">&nbsp;&nbsp;
-<img src="docs/screenshots/detalhe.png" width="230" alt="Ficha do filme">&nbsp;&nbsp;
-<img src="docs/screenshots/novo-filme.png" width="230" alt="Busca no catálogo">
+<img src="docs/screens/inicio.png" width="230" alt="Tela inicial">&nbsp;&nbsp;
+<img src="docs/screens/detalhe.png" width="230" alt="Ficha do filme">&nbsp;&nbsp;
+<img src="docs/screens/novo-filme.png" width="230" alt="Busca no catálogo">
 
 </div>
 
@@ -74,9 +74,11 @@ Tudo fica no aparelho. Você pode exportar em **JSON**, num **ZIP com as mídias
 
 ## 📱 Telas
 
+<sub>Prints com dados de exemplo.</sub>
+
 | Acervo | Ficha · escuro | Início · escuro | Ajustes |
 |:---:|:---:|:---:|:---:|
-| <img src="docs/screenshots/acervo.png" width="180"> | <img src="docs/screenshots/detalhe-escuro.png" width="180"> | <img src="docs/screenshots/inicio-escuro.png" width="180"> | <img src="docs/screenshots/ajustes.png" width="180"> |
+| <img src="docs/screens/acervo.png" width="180"> | <img src="docs/screens/detalhe-escuro.png" width="180"> | <img src="docs/screens/inicio-escuro.png" width="180"> | <img src="docs/screens/ajustes.png" width="180"> |
 
 ## 🚀 Instalação
 
@@ -106,10 +108,13 @@ Tudo fica no aparelho. Você pode exportar em **JSON**, num **ZIP com as mídias
 # versão web (abre em qualquer navegador)
 python scripts/build.py
 
-# versão web + APK assinado
+# versão web + APK com os seus dados (data/seed.json), para uso próprio
 export ANDROID_JAR=/caminho/android-34/android.jar
 export D8=/caminho/build-tools/34.0.0/d8      # ou: export DX_JAR=/caminho/dx.jar
 python scripts/build.py --apk
+
+# APK sem dados pessoais, para publicar em Releases
+python scripts/build.py --apk --release
 ```
 
 No Windows (PowerShell), use `$env:ANDROID_JAR = "..."`. O resultado fica em `dist/`.
@@ -132,10 +137,10 @@ muv/
 │   │   ├── core.js        navegação, postagens, mídia, ZIP, CSV
 │   │   └── shell.js       abas, acervo, ficha, formulário, ajustes
 │   └── muv.js             campos, catálogo TMDB/iTunes, tela inicial
-├── data/seed.json         registros iniciais (só na primeira abertura)
+├── data/demo.json         dados de exemplo (prints) · seed.json pessoal fica fora do Git
 ├── android/               WebView nativo, ponte de rede e arquivos, migração
 ├── scripts/               build.py · package_apk.py · sign_v2.py
-├── docs/screenshots/
+├── docs/screens/
 ├── dist/                  gerado (fora do Git)
 └── keys/                  chave de assinatura (fora do Git)
 ```

@@ -1,0 +1,327 @@
+[
+ {
+  "id": "demo-1",
+  "title": "Cidade de Deus",
+  "original": "",
+  "type": "Filme",
+  "release": "2002",
+  "directors": [
+   "Fernando Meirelles",
+   "Kátia Lund"
+  ],
+  "runtime": 130,
+  "seasons": "",
+  "genres": [
+   "Crime",
+   "Drama"
+  ],
+  "status": "Assistido",
+  "watched": "2026-12-11",
+  "planned": "",
+  "withWhom": "Amigos",
+  "where": "Cinema",
+  "favorite": true,
+  "recommend": true,
+  "wantRewatch": false,
+  "rewatch": false,
+  "pace": "Rápido",
+  "tone": [
+   "Tenso",
+   "Realista"
+  ],
+  "themes": [
+   "Violência",
+   "Juventude"
+  ],
+  "highlights": [
+   "Montagem",
+   "Trilha sonora"
+  ],
+  "notes": "Exemplo de impressão: ritmo impressionante e personagens marcantes.",
+  "language": "Português",
+  "country": "Brasil",
+  "poster": "",
+  "overview": "",
+  "posts": [],
+  "added": "2026-12-01T10:00:00.000Z"
+ },
+ {
+  "id": "demo-2",
+  "title": "Parasita",
+  "original": "Gisaengchung",
+  "type": "Filme",
+  "release": "2019",
+  "directors": [
+   "Bong Joon-ho"
+  ],
+  "runtime": 132,
+  "seasons": "",
+  "genres": [
+   "Suspense",
+   "Drama"
+  ],
+  "status": "Assistido",
+  "watched": "2026-12-06",
+  "planned": "",
+  "withWhom": "Sozinho",
+  "where": "Prime Video",
+  "favorite": false,
+  "recommend": true,
+  "wantRewatch": false,
+  "rewatch": false,
+  "pace": "Moderado",
+  "tone": [
+   "Tenso",
+   "Engraçado"
+  ],
+  "themes": [
+   "Classe social"
+  ],
+  "highlights": [
+   "Roteiro"
+  ],
+  "notes": "",
+  "language": "Coreano",
+  "country": "Coreia do Sul",
+  "poster": "",
+  "overview": "",
+  "posts": [],
+  "added": "2026-12-01T10:00:00.000Z"
+ },
+ {
+  "id": "demo-3",
+  "title": "A Viagem de Chihiro",
+  "original": "Sen to Chihiro no Kamikakushi",
+  "type": "Filme",
+  "release": "2001",
+  "directors": [
+   "Hayao Miyazaki"
+  ],
+  "runtime": 125,
+  "seasons": "",
+  "genres": [
+   "Animação",
+   "Fantasia"
+  ],
+  "status": "Assistido",
+  "watched": "2026-11-28",
+  "planned": "",
+  "withWhom": "Família",
+  "where": "Netflix",
+  "favorite": true,
+  "recommend": true,
+  "wantRewatch": false,
+  "rewatch": false,
+  "pace": "Moderado",
+  "tone": [
+   "Leve",
+   "Inspirador"
+  ],
+  "themes": [
+   "Crescimento"
+  ],
+  "highlights": [
+   "Visual marcante"
+  ],
+  "notes": "",
+  "language": "Japonês",
+  "country": "Japão",
+  "poster": "",
+  "overview": "",
+  "posts": [],
+  "added": "2026-12-01T10:00:00.000Z"
+ },
+ {
+  "id": "demo-4",
+  "title": "Central do Brasil",
+  "original": "",
+  "type": "Filme",
+  "release": "1998",
+  "directors": [
+   "Walter Salles"
+  ],
+  "runtime": 113,
+  "seasons": "",
+  "genres": [
+   "Drama"
+  ],
+  "status": "Assistido",
+  "watched": "2026-11-15",
+  "planned": "",
+  "withWhom": "Família",
+  "where": "Globoplay",
+  "favorite": false,
+  "recommend": true,
+  "wantRewatch": false,
+  "rewatch": false,
+  "pace": "Lento",
+  "tone": [
+   "Emocional"
+  ],
+  "themes": [
+   "Família"
+  ],
+  "highlights": [
+   "Atuação"
+  ],
+  "notes": "",
+  "language": "Português",
+  "country": "Brasil",
+  "poster": "",
+  "overview": "",
+  "posts": [],
+  "added": "2026-12-01T10:00:00.000Z"
+ },
+ {
+  "id": "demo-5",
+  "title": "Interestelar",
+  "original": "Interstellar",
+  "type": "Filme",
+  "release": "2014",
+  "directors": [
+   "Christopher Nolan"
+  ],
+  "runtime": 169,
+  "seasons": "",
+  "genres": [
+   "Ficção científica"
+  ],
+  "status": "Assistido",
+  "watched": "2026-10-30",
+  "planned": "",
+  "withWhom": "Amigos",
+  "where": "Cinema",
+  "favorite": false,
+  "recommend": true,
+  "wantRewatch": false,
+  "rewatch": false,
+  "pace": "Moderado",
+  "tone": [
+   "Emocional",
+   "Reflexivo"
+  ],
+  "themes": [
+   "Tempo",
+   "Família"
+  ],
+  "highlights": [
+   "Trilha sonora"
+  ],
+  "notes": "",
+  "language": "Inglês",
+  "country": "EUA",
+  "poster": "",
+  "overview": "",
+  "posts": [],
+  "added": "2026-12-01T10:00:00.000Z"
+ },
+ {
+  "id": "demo-6",
+  "title": "Breaking Bad",
+  "original": "",
+  "type": "Série",
+  "release": "2008",
+  "directors": [
+   "Vince Gilligan"
+  ],
+  "runtime": 47,
+  "seasons": 5,
+  "genres": [
+   "Drama",
+   "Crime"
+  ],
+  "status": "Assistindo",
+  "watched": "2026-11-20",
+  "planned": "",
+  "withWhom": "Sozinho",
+  "where": "Netflix",
+  "favorite": false,
+  "recommend": false,
+  "wantRewatch": false,
+  "rewatch": false,
+  "pace": "",
+  "tone": [],
+  "themes": [],
+  "highlights": [],
+  "notes": "",
+  "language": "Inglês",
+  "country": "EUA",
+  "poster": "",
+  "overview": "",
+  "posts": [],
+  "added": "2026-12-01T10:00:00.000Z"
+ },
+ {
+  "id": "demo-7",
+  "title": "O Poderoso Chefão",
+  "original": "The Godfather",
+  "type": "Filme",
+  "release": "1972",
+  "directors": [
+   "Francis Ford Coppola"
+  ],
+  "runtime": 175,
+  "seasons": "",
+  "genres": [
+   "Crime",
+   "Drama"
+  ],
+  "status": "Quero ver",
+  "watched": "",
+  "planned": "2026-12-13",
+  "withWhom": "Amigos",
+  "where": "Jellyfin",
+  "favorite": false,
+  "recommend": false,
+  "wantRewatch": false,
+  "rewatch": false,
+  "pace": "",
+  "tone": [],
+  "themes": [],
+  "highlights": [],
+  "notes": "",
+  "language": "Inglês",
+  "country": "EUA",
+  "poster": "",
+  "overview": "",
+  "posts": [],
+  "added": "2026-12-01T10:00:00.000Z"
+ },
+ {
+  "id": "demo-8",
+  "title": "Bacurau",
+  "original": "",
+  "type": "Filme",
+  "release": "2019",
+  "directors": [
+   "Kleber Mendonça Filho",
+   "Juliano Dornelles"
+  ],
+  "runtime": 131,
+  "seasons": "",
+  "genres": [
+   "Faroeste",
+   "Suspense"
+  ],
+  "status": "Quero ver",
+  "watched": "",
+  "planned": "2026-12-19",
+  "withWhom": "Sozinho",
+  "where": "",
+  "favorite": false,
+  "recommend": false,
+  "wantRewatch": false,
+  "rewatch": false,
+  "pace": "",
+  "tone": [],
+  "themes": [],
+  "highlights": [],
+  "notes": "",
+  "language": "Português",
+  "country": "Brasil",
+  "poster": "",
+  "overview": "",
+  "posts": [],
+  "added": "2026-12-01T10:00:00.000Z"
+ }
+]
