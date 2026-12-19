@@ -47,7 +47,31 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')back()});
 
 /* ---------- HTTP (ponte nativa no APK) ---------- */
 const pend={};let seq=0;
-window.__appHttp=(id,status,body)=>{const p=pend[id];if(!p)return;delete pend[id];if(status>=200&&status<300){try{p.res(JSON.parse(body))}catch{p.rej(Error('resposta inválida'))}}else p.rej(Error(status?'HTTP '+status:(body||'sem conexão')))};
+window.__appHttp=(id,status,body)=>{const p=pend[id];if(!p)return;delete pend[id];if(p.finish)return p.finish(status,body);if(status>=200&&status<300){try{p.res(JSON.parse(body))}catch{p.rej(Error('resposta inválida'))}}else p.rej(Error(status?'HTTP '+status:(body||'sem conexão')))};
+async function postSnapshot(app, ip, port, body) {
+  if (window.Android && Android.sync) {
+    return new Promise((res, rej) => {
+      const id = 's' + (++seq);
+      const timeout = setTimeout(() => { delete pend[id]; rej(Error('timeout')); }, 22000);
+      pend[id] = { finish(status, text) {
+        clearTimeout(timeout);
+        try { res({ ...JSON.parse(text), status }); } catch { rej(Error('rede')); }
+      }};
+      Android.sync(id, ip, port, body);
+    });
+  }
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 20000);
+  try {
+    const protocol = location.protocol === 'https:' ? 'https:' : 'http:';
+    const r = await fetch(`${protocol}//${ip}:${port}/${app}/sync`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body,
+      credentials: 'omit', redirect: 'error', signal: controller.signal
+    });
+    return { ...await r.json(), status: r.status };
+  } finally { clearTimeout(timeout); }
+}
+
 function getJSON(url,headers={}){if(window.Android&&Android.http)return new Promise((res,rej)=>{const id='r'+(++seq);pend[id]={res,rej};Android.http(id,url,JSON.stringify(headers));setTimeout(()=>{if(pend[id]){delete pend[id];rej(Error('tempo esgotado'))}},20000)});
   return fetch(url,{headers}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()})}
 
@@ -233,7 +257,7 @@ function tagField(input,box,suggest){const draw=()=>{const cur=arr(input.value);
   box.onclick=e=>{const b=e.target.closest('button');if(!b)return;let cur=arr(input.value);const v=b.textContent;cur=cur.includes(v)?cur.filter(x=>x!==v):[...cur,v];input.value=cur.join(', ');draw()};input.oninput=draw;return draw}
 
 return{$,esc,uid,arr,norm,safeUrl,ls,pad,todayISO,nowLocal,WD,MO,dateLabel,dayLabel,longDate,daysBetween,relDay,toast,sheet,ask,menu,pushLayer,openPage,closePage,showTab,back,
-  get tab(){return curTab},onTab:f=>tabHandler=f,getJSON,idb,mediaURL,hydrate,fmtSize,fmtDur,tone,ph,coverHTML,fmtRate,stars,rateWidget,I,postsHTML,postCard,bindPosts,allPosts,deleteItemMedia,composer,
+  get tab(){return curTab},onTab:f=>tabHandler=f,getJSON,postSnapshot,idb,mediaURL,hydrate,fmtSize,fmtDur,tone,ph,coverHTML,fmtRate,stars,rateWidget,I,postsHTML,postCard,bindPosts,allPosts,deleteItemMedia,composer,
   parseCSV,toCSV,parseDate,notionDate,yes,readZip,saveText,saveZip,filterSheet,radioSheet,packBackup,FORMAT,tagField,
   init(cfg){CFG=cfg;DBNAME=cfg.id+'-media'}}
 })();

@@ -198,6 +198,49 @@ public class MainActivity extends Activity {
             } catch (Exception e) { return ""; }
         }
 
+        /** Apenas o endpoint do próprio app em endereços de rede privada ou Tailscale. */
+        @JavascriptInterface
+        public void sync(final String id, final String ip, final int port, final String body) {
+            new Thread(new Runnable() {
+                public void run() {
+                    HttpURLConnection c = null;
+                    try {
+                        if (!android.util.Patterns.IP_ADDRESS.matcher(ip).matches() || ip.contains(":") ||
+                                port < 1 || port > 65535) throw new IllegalArgumentException();
+                        java.net.InetAddress host = java.net.InetAddress.getByName(ip);
+                        byte[] addr = host.getAddress();
+                        if (!host.isSiteLocalAddress() && !(addr[0] == 100 && (addr[1] & 192) == 64))
+                            throw new IllegalArgumentException();
+                        URL url = new URL("http", host.getHostAddress(), port, "/muv/sync");
+                        c = (HttpURLConnection) url.openConnection(java.net.Proxy.NO_PROXY);
+                        c.setInstanceFollowRedirects(false);
+                        c.setConnectTimeout(6000);
+                        c.setReadTimeout(12000);
+                        c.setRequestMethod("POST");
+                        c.setRequestProperty("Origin", "https://appassets.androidplatform.net");
+                        c.setRequestProperty("Content-Type", "application/json");
+                        c.setDoOutput(true);
+                        byte[] data = body.getBytes("UTF-8");
+                        c.setFixedLengthStreamingMode(data.length);
+                        try (OutputStream out = c.getOutputStream()) { out.write(data); }
+                        int status = c.getResponseCode();
+                        if (status != 200 && status != 409) { reply(id, status, "{}"); return; }
+                        try (InputStream in = status == 409 ? c.getErrorStream() : c.getInputStream()) {
+                            ByteArrayOutputStream meta = new ByteArrayOutputStream();
+                            byte[] buf = new byte[512];
+                            int n;
+                            while ((n = in.read(buf)) > 0) {
+                                if (meta.size() + n > 2048) throw new IllegalArgumentException();
+                                meta.write(buf, 0, n);
+                            }
+                            reply(id, status, meta.toString("UTF-8"));
+                        }
+                    } catch (Exception e) { reply(id, 0, ""); }
+                    finally { if (c != null) c.disconnect(); }
+                }
+            }).start();
+        }
+
         @JavascriptInterface
         public void http(final String id, final String url, final String headersJson) {
             new Thread(new Runnable() {

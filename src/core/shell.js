@@ -1,8 +1,8 @@
 /* ===== Estrutura de app compartilhada ===== */
 const App=(()=>{'use strict';const C=Core,{esc,I}=C;
-let cfg,items=[],viewMode='grid',sortBy,current=null,detailTab=null,editing=null;
+let cfg,sync,items=[],viewMode='grid',sortBy,current=null,detailTab=null,editing=null;
 const filters={};
-const save=()=>{if(!C.ls.set(cfg.storageKey,JSON.stringify(items)))C.toast('Não foi possível salvar. Exporte um backup.')};
+const save=()=>{if(!C.ls.set(cfg.storageKey,JSON.stringify(items)))C.toast('Não foi possível salvar. Exporte um backup.');else sync?.changed()};
 const byId=id=>items.find(x=>x.id===id);
 
 function shell(){document.body.insertAdjacentHTML('afterbegin',`
@@ -65,6 +65,7 @@ function submit(){const old=editing?byId(editing):null;const entry=cfg.read(old,
 function renderSettings(){const media=items.reduce((s,m)=>s+(m.posts||[]).reduce((t,p)=>t+(p.media||[]).length,0),0),posts=items.reduce((s,m)=>s+(m.posts||[]).length,0);
   C.$('settings').innerHTML=(cfg.settingsTop?cfg.settingsTop(api):'')+`
   <div class="sec"><div class="sec-h"><h3>Dados</h3></div><div class="group">
+   <button class="gi" data-s="sync">${I.ul}<span>Sincronizar<small data-sync-status>${esc(sync.status())}</small></span><span class="chev">${I.chev}</span></button>
    ${cfg.fill_covers?`<button class="gi" data-s="covers">${I.img}<span>${esc(cfg.fill_covers.label)}<small>${esc(cfg.fill_covers.hint)}</small></span></button>`:''}
    <button class="gi" data-s="import">${I.ul}<span>Importar<small>Backup do app (.json ou .zip) ou CSV do Notion</small></span><span class="chev">${I.chev}</span></button>
    <button class="gi" data-s="json">${I.dl}<span>Exportar backup<small>Dados e postagens em texto (.json)</small></span></button>
@@ -76,6 +77,7 @@ function renderSettings(){const media=items.reduce((s,m)=>s+(m.posts||[]).reduce
   <div class="about">${esc(cfg.title)} · versão ${esc(cfg.version)}<br>${items.length} ${esc(items.length===1?cfg.noun:cfg.nounPl)} · ${posts} ${posts===1?'postagem':'postagens'} · ${media} ${media===1?'mídia':'mídias'}<br><span id="usage"></span><br>Backups do Libra e do Muv usam o mesmo formato.</div>`;
   if(navigator.storage?.estimate)navigator.storage.estimate().then(e=>{const u=C.$('usage');if(u&&e.usage)u.textContent='Espaço usado: '+C.fmtSize(e.usage)});cfg.bindSettings&&cfg.bindSettings(api)}
 async function settingsAction(s){
+  if(s==='sync')return sync.open();
   if(s==='import')C.$('importInput').click();
   if(s==='json')C.saveText(`backup-${cfg.id}-${C.todayISO()}.json`,JSON.stringify(C.packBackup(cfg.id,cfg.collection,items),null,2),'application/json');
   if(s==='csv')C.saveText(`${cfg.id}-planilha-${C.todayISO()}.csv`,C.toCSV(cfg.toCSV(items)),'text/csv');
@@ -120,6 +122,7 @@ const api={get items(){return items},save,render,openDetail,refreshDetail:()=>{i
 
 function init(c){cfg=c;C.init(c);shell();for(const f of cfg.filters)filters[f.k]=new Set();sortBy=C.ls.get(cfg.id+'_sort',cfg.sorts[0][0]);viewMode=C.ls.get(cfg.id+'_view','grid');
   let raw=C.ls.get(cfg.storageKey,null);try{items=raw==null?cfg.seed():JSON.parse(raw).map(cfg.normal)}catch{items=cfg.seed()}if(raw==null){items=items.map(cfg.normal);save()}
+  sync=collectionSync(cfg,()=>items);
   document.querySelector('.tabbar').onclick=e=>{const b=e.target.closest('[data-tab]');if(b)C.showTab(b.dataset.tab)};
   C.onTab(t=>{C.$('fab').classList.toggle('hidden',t==='settings');if(t==='settings')renderSettings()});
   C.$('fab').onclick=()=>openForm(null);

@@ -6,13 +6,15 @@ from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import rsa, padding
 
 src, dst, keydir = sys.argv[1], sys.argv[2], sys.argv[3]
-kp, cp = os.path.join(keydir, "libra-key.pem"), os.path.join(keydir, "libra-cert.pem")
+# Preserva a convenção antiga se já existe uma chave deste app.
+prefix = "libra" if os.path.exists(os.path.join(keydir, "libra-key.pem")) else "muv"
+kp, cp = os.path.join(keydir, prefix + "-key.pem"), os.path.join(keydir, prefix + "-cert.pem")
 if os.path.exists(kp):
     key = serialization.load_pem_private_key(open(kp, "rb").read(), None)
     cert = x509.load_pem_x509_certificate(open(cp, "rb").read())
 else:
     key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
-    name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "Libra"), x509.NameAttribute(NameOID.COUNTRY_NAME, "BR")])
+    name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "Muv"), x509.NameAttribute(NameOID.COUNTRY_NAME, "BR")])
     now = datetime.datetime(2026, 12, 1, tzinfo=datetime.timezone.utc)
     cert = (x509.CertificateBuilder().subject_name(name).issuer_name(name).public_key(key.public_key())
             .serial_number(x509.random_serial_number()).not_valid_before(now)

@@ -12,7 +12,7 @@ PKG = "com.hernandes.muv"
 ANDROID_NS = "http://schemas.android.com/apk/res/android"
 A = dict(theme=0x01010000, label=0x01010001, icon=0x01010002, name=0x01010003, exported=0x01010010,
          configChanges=0x0101001f, minSdkVersion=0x0101020c, targetSdkVersion=0x01010270,
-         versionCode=0x0101021b, versionName=0x0101021c, allowBackup=0x01010280,
+         versionCode=0x0101021b, versionName=0x0101021c, allowBackup=0x01010280, usesCleartextTraffic=0x010104ec,
          hardwareAccelerated=0x010102d3, roundIcon=0x0101052c, drawable=0x01010199)
 T_REF, T_STR, T_DEC, T_BOOL, T_HEX, T_COLOR = 0x01, 0x03, 0x10, 0x12, 0x11, 0x1c
 
@@ -40,12 +40,12 @@ def strpool(strings, utf8=False):
 RID_LAUNCHER = 0x7f010000
 RID_FG = 0x7f010001
 
-manifest = ("manifest", [("versionCode", T_DEC, 5), ("versionName", T_STR, "2.1.1")], [
+manifest = ("manifest", [("versionCode", T_DEC, 6), ("versionName", T_STR, "2.2.0")], [
     ("uses-sdk", [("minSdkVersion", T_DEC, 24), ("targetSdkVersion", T_DEC, 34)], []),
     ("uses-permission", [("name", T_STR, "android.permission.INTERNET")], []),
     ("uses-permission", [("name", T_STR, "android.permission.RECORD_AUDIO")], []),
     ("application", [("label", T_STR, "Muv"), ("icon", T_REF, RID_LAUNCHER), ("roundIcon", T_REF, RID_LAUNCHER),
-                     ("allowBackup", T_BOOL, -1), ("hardwareAccelerated", T_BOOL, -1),
+                     ("allowBackup", T_BOOL, -1), ("usesCleartextTraffic", T_BOOL, -1), ("hardwareAccelerated", T_BOOL, -1),
                      ("theme", T_REF, 0x01030241)], [  # Theme.Material.Light.NoActionBar
         ("activity", [("name", T_STR, PKG + ".MainActivity"), ("exported", T_BOOL, -1),
                       ("configChanges", T_HEX, 0x0DB0)], [

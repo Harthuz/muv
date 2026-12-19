@@ -43,7 +43,7 @@ def load_seed():
 def build_html():
     src = ROOT / "src"
     css = (src / "core" / "core.css").read_text(encoding="utf-8") + APP["extra_css"]
-    js = "\n".join((src / p).read_text(encoding="utf-8") for p in ("core/core.js", "core/shell.js", APP["id"] + ".js"))
+    js = "\n".join((src / p).read_text(encoding="utf-8") for p in ("core/core.js", "core/sync.js", "core/shell.js", APP["id"] + ".js"))
     assert "</script" not in js.lower()
     seed = load_seed()
     html = f"""<!doctype html>

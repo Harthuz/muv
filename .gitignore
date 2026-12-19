@@ -1,5 +1,7 @@
 # chave de assinatura: nunca versionar
 keys/
+node_modules/
+.env
 *.pem
 
 # gerados
