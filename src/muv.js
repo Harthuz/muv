@@ -14,7 +14,7 @@ function normal(x){return{id:x.id||C.uid('m'),title:String(x.title||'').trim(),o
   genres:arr(x.genres),poster:x.poster||'',overview:x.overview||'',type:TYPES.includes(x.type)?x.type:(x.type||'Filme'),language:x.language||'',country:x.country||'',
   status:STATUSES.includes(x.status)?x.status:'Assistido',watched:x.watched||'',planned:x.planned||'',where:x.where||'',withWhom:x.withWhom||'',
   rewatch:!!x.rewatch,favorite:!!x.favorite,recommend:!!x.recommend,wantRewatch:!!x.wantRewatch,pace:x.pace||'',tone:arr(x.tone),themes:arr(x.themes),highlights:arr(x.highlights),
-  notes:x.notes||'',tmdbId:x.tmdbId||'',tmdbType:x.tmdbType||'',itunesId:x.itunesId||'',posts:Array.isArray(x.posts)?x.posts:[],added:x.added||new Date().toISOString()}}
+  rating:Math.max(0,Math.min(5,Math.round((parseFloat(String(x.rating??'').replace(',','.'))||0)*2)/2)),notes:x.notes||'',tmdbId:x.tmdbId||'',tmdbType:x.tmdbType||'',itunesId:x.itunesId||'',posts:Array.isArray(x.posts)?x.posts:[],added:x.added||new Date().toISOString()}}
 const decade=m=>m.release?m.release.slice(0,3)+'0s':'';
 const cover=(m,cls)=>C.coverHTML(m.poster,m.title,m.directors[0]||'',m.release,cls);
 const seen=items=>items.filter(m=>m.status==='Assistido'&&m.watched);
@@ -57,6 +57,7 @@ const formHTML=`
 <div class="form">
  <div class="field w"><label for="f_title">Título</label><input id="f_title" autocomplete="off"></div>
  <div class="field w"><span class="lb">Status</span><div class="toggles" id="f_status">${STATUSES.map(s=>`<label class="tg"><input type="radio" name="f_status" value="${s}"><span>${s}</span></label>`).join('')}</div></div>
+ <div class="field w" id="w_rate"><span class="lb">Nota</span><div class="rate" id="f_rate"></div></div>
  <div class="field" id="w_watched"><label for="f_watched">Data assistida</label><input id="f_watched" type="date"></div>
  <div class="field hidden" id="w_planned"><label for="f_planned">Planejado para</label><input id="f_planned" type="date"></div>
  <div class="field"><label for="f_with">Com quem</label><input id="f_with" list="l_with" autocomplete="off" placeholder="Sozinho, Amigos…"><datalist id="l_with"></datalist></div>
@@ -80,17 +81,17 @@ const formHTML=`
  <div class="field w"><label for="f_poster">Pôster (link)</label><div class="cover-row"><input id="f_poster" type="url" inputmode="url" placeholder="https://…"><img id="f_prev" class="prev hidden" alt=""></div></div>
  <div class="field w"><label for="f_over">Sinopse</label><textarea id="f_over" rows="4"></textarea></div>
 </div>`;
-let picked=null,lastRes=[],tagDraws=[];
+let picked=null,lastRes=[],tagDraws=[],curRating=0;
 const $=C.$;
 function setFixed(m){$('f_orig').value=m.original||'';$('f_dir').value=(m.directors||[]).join(', ');$('f_release').value=m.release||'';$('f_runtime').value=m.runtime||'';$('f_seasons').value=m.seasons||'';
   $('f_genres').value=(m.genres||[]).join(', ');$('f_lang').value=m.language||'';$('f_country').value=m.country||'';$('f_poster').value=m.poster||'';$('f_over').value=m.overview||'';if(m.type)$('f_type').value=TYPES.includes(m.type)?m.type:'Filme';prev();syncType()}
 function prev(){const u=C.safeUrl($('f_poster').value.trim());$('f_prev').src=u;$('f_prev').classList.toggle('hidden',!u)}
-function syncStatus(){const s=document.querySelector('[name=f_status]:checked')?.value,q=s==='Quero ver';$('w_watched').classList.toggle('hidden',q);$('w_planned').classList.toggle('hidden',!q);
+function syncStatus(){const s=document.querySelector('[name=f_status]:checked')?.value,q=s==='Quero ver';$('w_watched').classList.toggle('hidden',q);$('w_planned').classList.toggle('hidden',!q);$('w_rate').classList.toggle('hidden',q);
   $('w_watched').querySelector('label').textContent=s==='Assistindo'?'Comecei em':s==='Abandonado'?'Parei em':'Data assistida'}
 function syncType(){const tv=/Série|Minissérie/.test($('f_type').value);$('f_seasons').closest('.field').classList.toggle('hidden',!tv);$('l_runtime').textContent=tv?'Duração do episódio (min)':'Duração (min)'}
 function fill(m,api){picked=null;const it=api.items;m=m||{};
   $('f_title').value=m.title||'';document.querySelectorAll('[name=f_status]').forEach(r=>r.checked=r.value===(m.status||'Assistido'));
-  $('f_watched').value=m.id?m.watched:C.todayISO();$('f_planned').value=m.planned||'';$('f_with').value=m.withWhom||'';$('f_where').value=m.where||'';
+  curRating=m.rating||0;C.rateWidget($('f_rate'),()=>curRating,v=>curRating=v);$('f_watched').value=m.id?m.watched:C.todayISO();$('f_planned').value=m.planned||'';$('f_with').value=m.withWhom||'';$('f_where').value=m.where||'';
   $('f_fav').checked=!!m.favorite;$('f_rec').checked=!!m.recommend;$('f_wre').checked=!!m.wantRewatch;$('f_rw').checked=!!m.rewatch;
   document.querySelectorAll('[name=f_pace]').forEach(r=>r.checked=r.value===m.pace);$('f_tone').value=(m.tone||[]).join(', ');$('f_themes').value=(m.themes||[]).join(', ');$('f_hl').value=(m.highlights||[]).join(', ');
   $('f_notes').value=m.notes||'';setFixed(m);
@@ -101,7 +102,7 @@ function fill(m,api){picked=null;const it=api.items;m=m||{};
 function read(old){const title=$('f_title').value.trim();if(!title){C.toast('Informe o título.');$('f_title').focus();return null}
   const rel=$('f_release').value.trim();if(rel&&!/^\d{4}$/.test(rel)){C.toast('Ano lançamento: use 4 dígitos.');return null}
   const status=document.querySelector('[name=f_status]:checked')?.value||'Assistido',q=status==='Quero ver';
-  return{...(old||{}),title,status,watched:q?'':$('f_watched').value,planned:q?$('f_planned').value:'',withWhom:$('f_with').value.trim(),where:$('f_where').value.trim(),
+  return{...(old||{}),title,status,rating:curRating,watched:q?'':$('f_watched').value,planned:q?$('f_planned').value:'',withWhom:$('f_with').value.trim(),where:$('f_where').value.trim(),
     favorite:$('f_fav').checked,recommend:$('f_rec').checked,wantRewatch:$('f_wre').checked,rewatch:$('f_rw').checked,pace:document.querySelector('[name=f_pace]:checked')?.value||'',
     tone:$('f_tone').value,themes:$('f_themes').value,highlights:$('f_hl').value,notes:$('f_notes').value.trim(),type:$('f_type').value,release:rel,original:$('f_orig').value.trim(),directors:$('f_dir').value,
     runtime:parseInt($('f_runtime').value)||'',seasons:parseInt($('f_seasons').value)||'',genres:$('f_genres').value,language:$('f_lang').value.trim(),country:$('f_country').value.trim(),poster:$('f_poster').value.trim(),overview:$('f_over').value.trim(),
@@ -111,49 +112,65 @@ async function runSearch(){const q=$('cq').value.trim();if(!q)return;$('cqRes').
   catch(e){$('cqRes').innerHTML=`<div class="res-empty">Não foi possível consultar o ${srcName()} (${esc(e.message)}). ${tmdbKey()?'Confira a chave em Ajustes.':'Verifique a conexão.'}</div>`}}
 
 /* ---------- telas ---------- */
-function card(m){const label=m.status==='Assistido'&&m.watched?C.dateLabel(m.watched).slice(0,5):m.status==='Quero ver'&&m.planned?C.dayLabel(m.planned):m.status;
-  return`<article class="card" data-open="${esc(m.id)}">${cover(m)}<h4>${esc(m.title)}</h4><div class="by">${esc([m.release,m.type!=='Filme'?m.type:m.directors[0]].filter(Boolean).join(' · ')||'—')}</div><div class="meta2"><span class="st">${dot(m.status)}${esc(label)}</span>${m.favorite?'<span class="stars">♥</span>':''}</div></article>`}
-function row(m){return`<div class="li" data-open="${esc(m.id)}">${cover(m,'thumb')}<div style="min-width:0"><div class="tt">${esc(m.title)}</div><div class="sm">${esc([m.release,m.directors.join(', ')].filter(Boolean).join(' · ')||'—')}</div></div><div class="r"><div class="st">${dot(m.status)}${esc(m.watched?C.dateLabel(m.watched):m.planned?C.dayLabel(m.planned):m.status)}</div>${m.favorite?'<span class="stars">♥</span>':''}</div></div>`}
-function homeHTML(items){const S=seen(items).sort((a,b)=>b.watched.localeCompare(a.watched)||String(b.added).localeCompare(String(a.added))),last=S[0],td=C.todayISO(),yr=td.slice(0,4),mo=td.slice(0,7);
-  const lastPost=last&&[...(last.posts||[])].sort((a,b)=>String(b.at).localeCompare(String(a.at)))[0];
-  let h=last?`<div class="hero" data-open="${esc(last.id)}">${cover(last)}<div style="min-width:0"><div class="lbl">Último assistido</div><h2>${esc(last.title)}</h2><div class="by">${esc([C.relDay(last.watched),withLabel(last.withWhom),last.where].filter(Boolean).join(' · '))}</div>
-      ${last.favorite||last.recommend?`<div class="flags">${last.favorite?'<span class="flag fav">♥ Favorito</span>':''}${last.recommend?'<span class="flag">Recomendaria</span>':''}</div>`:''}${lastPost&&lastPost.text?`<div class="snip">${esc(lastPost.text)}</div>`:last.notes?`<div class="snip">${esc(last.notes)}</div>`:''}</div></div>`
-    :`<div class="hero hero-empty"><div><p style="font:500 19px var(--serif);margin:0 0 6px;color:var(--text)">Nenhum filme assistido ainda</p>Toque em + para registrar o primeiro.</div></div>`;
+const STAR_I='<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg>';
+const yr=m=>m.release?`<small>${esc(m.release)}</small>`:'';
+const heart=m=>m.favorite?'<span class="hrt" aria-label="favorito">♥</span>':'';
+const stColor=s=>s==='Assistindo'?'warn':s==='Quero ver'?'info':s==='Abandonado'?'bad':'ok';
+function card(m){const st=m.status!=='Assistido'?`<span class="stt" style="color:var(--${stColor(m.status)})">${esc(m.status==='Quero ver'?(m.planned?C.dayLabel(m.planned):'na lista'):m.status==='Assistindo'?'vendo':'parou')}</span>`:'';
+  return`<article class="card lb" data-open="${esc(m.id)}" title="${esc(m.title+(m.release?' ('+m.release+')':''))}">${cover(m)}<div class="lbmeta">${m.rating?C.stars(m.rating):''}${heart(m)}${m.rewatch?'<span class="rw">↻</span>':''}${st}</div></article>`}
+function row(m){return`<div class="li" data-open="${esc(m.id)}">${cover(m,'thumb')}<div style="min-width:0"><div class="tt">${esc(m.title)}${yr(m)}</div><div class="sm">${m.rating?C.stars(m.rating)+' ':''}${esc(m.directors.join(', ')||m.type)}</div></div><div class="r"><div class="st">${dot(m.status)}${esc(m.watched?C.dateLabel(m.watched):m.planned?C.dayLabel(m.planned):m.status)}</div>${heart(m)}</div></div>`}
+function diaryRow(m){const d=m.watched,n=(m.posts||[]).length;return`<div class="dr" data-open="${esc(m.id)}"><div><div class="mo">${C.MO[+d.slice(5,7)-1]}</div><div class="dd">${+d.slice(8,10)}</div></div>${cover(m,'thumb')}<div style="min-width:0"><b>${esc(m.title)}${yr(m)}</b><div class="ln">${m.rating?C.stars(m.rating):''}<span class="ic">${heart(m)}${m.rewatch?'<span title="revisto">↻</span>':''}${n||m.notes?'<span title="tem impressão">≡</span>':''}</span></div></div><span class="ic">${esc(m.where||'')}</span></div>`}
+function homeHTML(items){const S=seen(items).sort((a,b)=>b.watched.localeCompare(a.watched)||String(b.added).localeCompare(String(a.added))),last=S[0],td=C.todayISO(),yr0=td.slice(0,4),mo=td.slice(0,7);
+  const lastPost=last&&[...(last.posts||[])].sort((a,b)=>String(b.at).localeCompare(String(a.at)))[0];let h;
+  if(last){const u=C.safeUrl(last.poster),snip=lastPost&&lastPost.text||last.notes;
+    h=`<div class="lbhero" data-open="${esc(last.id)}">${u?`<div class="bd" style="background-image:url('${esc(u)}')"></div>`:`<div class="bd tone" style="background:${C.tone(last.title)}"></div>`}${cover(last)}<div style="min-width:0"><div class="lbl">Último assistido · ${esc(C.relDay(last.watched))}</div><h2>${esc(last.title)}${yr(last)}</h2><div class="by">${esc([withLabel(last.withWhom),last.where].filter(Boolean).join(' · ')||last.directors.join(', '))}</div>
+      ${last.rating||last.favorite?`<div>${last.rating?C.stars(last.rating):''}${heart(last)}</div>`:''}${snip?`<div class="snip">“${esc(snip)}”</div>`:''}</div></div>`}
+  else h=`<div class="hero hero-empty"><div><p style="font:700 19px var(--sans);margin:0 0 6px;color:#fff">Nenhum filme no diário</p>Toque em + para registrar o primeiro.</div></div>`;
+  if(S.length)h+=`<div class="sec"><div class="sec-h"><h3>Diário</h3><button class="more" data-go="lib">ver tudo</button></div><div class="diary">${S.slice(0,8).map(diaryRow).join('')}</div></div>`;
   const watching=items.filter(m=>m.status==='Assistindo');
   if(watching.length)h+=`<div class="sec"><div class="sec-h"><h3>Assistindo agora</h3></div><div class="rowlist">${watching.map(m=>`<div class="rowi" data-open="${esc(m.id)}">${cover(m,'thumb')}<div class="what"><b>${esc(m.title)}</b><small>${esc([m.type,m.watched&&'desde '+C.dateLabel(m.watched)].filter(Boolean).join(' · '))}</small></div><span class="pill">${m.watched?C.daysBetween(m.watched,td)+' dias':''}</span></div>`).join('')}</div></div>`;
   const plan=items.filter(m=>m.status==='Quero ver'&&m.planned).sort((a,b)=>a.planned.localeCompare(b.planned));
   if(plan.length)h+=`<div class="sec"><div class="sec-h"><h3>Próximas sessões</h3></div><div class="rowlist">${plan.map(m=>{const d=new Date(m.planned+'T12:00');const n=C.daysBetween(td,m.planned);
     return`<div class="rowi" data-open="${esc(m.id)}"><div class="when">${C.WD[d.getDay()]}<b>${m.planned.slice(8,10)}/${m.planned.slice(5,7)}</b></div><div class="what"><b>${esc(m.title)}</b><small>${esc([m.release,withLabel(m.withWhom),m.where].filter(Boolean).join(' · '))}</small></div>${n===0?'<span class="pill hot">hoje</span>':n===1?'<span class="pill">amanhã</span>':n<0?'<span class="pill late">passou</span>':''}</div>`}).join('')}</div></div>`;
-  const y=S.filter(m=>m.watched.startsWith(yr)),mins=S.reduce((s,m)=>s+(Number(m.runtime)||0),0);
-  const st=[[S.length,'assistidos'],[y.length,'em '+yr],[S.filter(m=>m.watched.startsWith(mo)).length,'em '+['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'][+mo.slice(5)-1]],
-    [mins?hours(mins):'0h','de tela'],[S.filter(m=>m.recommend).length,'recomendaria'],[top(S.map(m=>m.withWhom)),'companhia mais comum'],
-    [top(S.flatMap(m=>m.genres)),'gênero mais visto'],[top(S.map(m=>m.where)),'onde mais assiste'],[items.filter(m=>m.status==='Quero ver').length,'na lista']];
+  const favs=S.filter(m=>m.favorite).slice(0,12);
+  if(favs.length)h+=`<div class="sec"><div class="sec-h"><h3>Favoritos</h3></div><div class="hscroll">${favs.map(m=>`<div class="mini" data-open="${esc(m.id)}">${cover(m)}<b>${esc(m.title)}</b>${m.rating?C.stars(m.rating):''}</div>`).join('')}</div></div>`;
+  const y=S.filter(m=>m.watched.startsWith(yr0)),mins=S.reduce((s,m)=>s+(Number(m.runtime)||0),0),rated=S.filter(m=>m.rating),avg=rated.length?rated.reduce((s,m)=>s+m.rating,0)/rated.length:0;
+  const st=[[S.length,'assistidos'],[y.length,'em '+yr0],[S.filter(m=>m.watched.startsWith(mo)).length,'em '+['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'][+mo.slice(5)-1]],
+    [mins?hours(mins):'0h','de tela'],[avg?avg.toFixed(1).replace('.',',')+' ★':'—','nota média'],[S.filter(m=>m.favorite).length,'favoritos'],
+    [top(S.flatMap(m=>m.genres)),'gênero mais visto'],[top(S.map(m=>m.withWhom)),'companhia'],[items.filter(m=>m.status==='Quero ver').length,'na lista']];
   h+=`<div class="sec"><div class="sec-h"><h3>Estatísticas</h3></div><div class="statgrid">${st.map(([v,k])=>`<div class="statc"><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join('')}</div></div>`;
-  if(S.length>1)h+=`<div class="sec"><div class="sec-h"><h3>Assistidos recentemente</h3></div><div class="hscroll">${S.slice(0,10).map(m=>`<div class="mini" data-open="${esc(m.id)}">${cover(m)}<b>${esc(m.title)}</b><small>${C.dateLabel(m.watched).slice(0,5)}</small></div>`).join('')}</div></div>`;
-  const ps=C.allPosts(items).slice(0,3);if(ps.length)h+=`<div class="sec"><div class="sec-h"><h3>Postagens recentes</h3></div>${ps.map(({p,it})=>`<div data-open="${esc(it.id)}" data-tab="posts">${C.postCard(p,it)}</div>`).join('')}</div>`;
+  const ps=C.allPosts(items).slice(0,3);if(ps.length)h+=`<div class="sec"><div class="sec-h"><h3>Impressões recentes</h3></div>${ps.map(({p,it})=>`<div data-open="${esc(it.id)}" data-tab="posts">${C.postCard(p,it)}</div>`).join('')}</div>`;
   h+=`<button class="expand" data-go="lib"><span>Ver todos os filmes e séries<small>${items.length} no acervo</small></span>${I.chev}</button>`;return h}
-function heroHTML(m){const u=C.safeUrl(m.poster);const sub=[m.release,m.type!=='Filme'?m.type:'',m.runtime?m.runtime+' min'+(/Série|Minissérie/.test(m.type)?'/ep':''):'',m.seasons?m.seasons+' temp.':'',m.genres.slice(0,3).join(', ')].filter(Boolean).join(' · ');
-  return`<div class="dhero">${u?`<div class="bgimg" style="background-image:url('${esc(u)}')"></div>`:''}<div class="dtop">${cover(m)}<div style="min-width:0"><h1>${esc(m.title)}</h1>${m.original?`<div class="orig">${esc(m.original)}</div>`:''}<div class="sub">${esc(sub)}</div>
-   <div class="st" style="margin-top:8px;font-size:12px">${dot(m.status)}${esc(m.status)}${m.status==='Quero ver'&&m.planned?' · '+esc(C.dayLabel(m.planned)):m.watched?' · '+esc(C.dateLabel(m.watched)):''}</div>
-   ${m.favorite||m.recommend||m.wantRewatch||m.rewatch?`<div class="flags">${m.favorite?'<span class="flag fav">♥ Favorito</span>':''}${m.recommend?'<span class="flag">Recomendaria</span>':''}${m.wantRewatch?'<span class="flag">Gostaria de rever</span>':''}${m.rewatch?'<span class="flag">Revisto</span>':''}</div>`:''}</div></div></div>`}
-function fichaHTML(m){const rows=[['Diretor / Criador',m.directors.join(', ')],[m.status==='Quero ver'?'Planejado para':'Data assistida',m.status==='Quero ver'?(m.planned?C.longDate(m.planned):''):(m.watched?C.longDate(m.watched):'')],['Com quem',m.withWhom],['Onde assisti',m.where],
+function heroHTML(m){const u=C.safeUrl(m.poster),tv=/Série|Minissérie/.test(m.type);const sub=[m.type!=='Filme'?m.type:'',m.runtime?m.runtime+' min'+(tv?'/ep':''):'',m.seasons?m.seasons+' temp.':'',m.genres.slice(0,3).join(', ')].filter(Boolean).join(' · ');
+  const when=m.status==='Quero ver'&&m.planned?' · '+C.dayLabel(m.planned):m.watched?' · '+C.dateLabel(m.watched):'';
+  return`<div class="dhero ${u?'':'nobd'}">${u?`<div class="bgimg" style="background-image:url('${esc(u)}')"></div>`:''}<div class="dtop">${cover(m)}<div style="min-width:0"><h1>${esc(m.title)}${m.release?`<small>${esc(m.release)}</small>`:''}</h1>${m.original?`<div class="orig">${esc(m.original)}</div>`:''}
+   ${m.directors.length?`<div class="dir">${tv?'Criado por':'Dirigido por'} <b>${esc(m.directors.join(', '))}</b></div>`:''}${sub?`<div class="sub" style="margin-top:6px">${esc(sub)}</div>`:''}
+   <div class="myrate">${m.rating?C.stars(m.rating):''}${heart(m)}<span class="st">${dot(m.status)}${esc(m.status+when)}</span></div>
+   ${m.recommend||m.wantRewatch||m.rewatch?`<div class="flags">${m.recommend?'<span class="flag">Recomendaria</span>':''}${m.wantRewatch?'<span class="flag">Gostaria de rever</span>':''}${m.rewatch?'<span class="flag">Revisto</span>':''}</div>`:''}</div></div></div>`}
+function fichaHTML(m){const rows=[['Nota',m.rating?C.fmtRate(m.rating)+' de 5':''],['Diretor / Criador',m.directors.join(', ')],[m.status==='Quero ver'?'Planejado para':'Data assistida',m.status==='Quero ver'?(m.planned?C.longDate(m.planned):''):(m.watched?C.longDate(m.watched):'')],['Com quem',m.withWhom],['Onde assisti',m.where],
     ['Ritmo',m.pace],['Tom',m.tone],['Temas',m.themes],['Tags IA',m.highlights],['Gêneros',m.genres],['Tipo',m.type],['Década',decade(m)],['Idioma original',m.language],['País',m.country]].filter(([k,v])=>v&&v.length);
   return`<dl class="kv">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${Array.isArray(v)?`<div class="taglist">${v.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:esc(v)}</dd>`).join('')}</dl>${m.notes?`<div class="quote selectable">${esc(m.notes)}</div>`:''}${m.overview?`<p class="prose selectable">${esc(m.overview)}</p>`:''}`}
 function actions(m){const api=App.api,a=[];
   if(m.status!=='Assistido')a.push({label:'Assisti',icon:I.check,primary:true,run(){const td=C.todayISO();m.status='Assistido';m.watched=m.planned&&m.planned<=td?m.planned:td;m.planned='';api.save();api.render();api.openForm(m);C.toast('Marcado como assistido. Registre sua impressão.')}});
+  if(m.status!=='Quero ver')a.push({label:m.rating?'Nota '+C.fmtRate(m.rating):'Avaliar',icon:STAR_I,run(){rateSheet(m)}});
+  a.push({label:m.favorite?'♥ Favorito':'♡ Favoritar',run(){m.favorite=!m.favorite;api.save();api.render();api.refreshDetail();C.toast(m.favorite?'Adicionado aos favoritos.':'Removido dos favoritos.')}});
   a.push({label:'Postar',icon:I.edit,primary:m.status==='Assistido',run(){C.composer(m,null,()=>{api.save();App.api.openDetail(m.id,'posts');api.render()})}});
   a.push({label:'Editar',icon:'',run(){api.openForm(m)}});return a}
 
+function rateSheet(m){let v=m.rating||0;const sh=C.sheet(`<h3>${esc(m.title)}</h3><p>Sua nota. Toque na metade esquerda de uma estrela para meio ponto.</p><div class="rate" id="qRate"></div><div class="sheet-actions"><button class="btn ghost" data-x>Cancelar</button><button class="btn primary" data-ok>Salvar</button></div>`);
+  C.rateWidget(sh.el.querySelector('#qRate'),()=>v,x=>v=x);sh.el.querySelector('[data-x]').onclick=()=>sh.close();
+  sh.el.querySelector('[data-ok]').onclick=()=>{m.rating=v;App.api.save();App.api.render();App.api.refreshDetail();sh.close();C.toast(v?'Nota '+C.fmtRate(v)+' salva.':'Nota removida.')}}
+
 /* ---------- CSV (colunas do Notion) ---------- */
 const NOTION=['Título','Ano lançamento','Com quem','Data assistida','Diretor / Criador','Década','Favorito','Gostaria de rever','Gêneros','Idioma original','Impressão','Onde assisti','País','Recomendaria','Ritmo','Status','Tags IA','Temas','Tipo','Tom'];
-const EXTRA=['Título original','Duração (min)','Temporadas','Data planejada','Revisto','Sinopse','Pôster','TMDB ID','Postagens'];
+const EXTRA=['Título original','Duração (min)','Temporadas','Data planejada','Revisto','Sinopse','Pôster','TMDB ID','Nota','Postagens'];
 function toCSV(items){return[[...NOTION,...EXTRA],...items.map(m=>[m.title,m.release,m.withWhom,C.notionDate(m.watched),m.directors,decade(m),m.favorite,m.wantRewatch,m.genres,m.language,m.notes,m.where,m.country,m.recommend,m.pace,m.status,m.highlights,m.themes,m.type,m.tone,
-  m.original,m.runtime,m.seasons,m.planned,m.rewatch,m.overview,m.poster,m.tmdbId?(m.tmdbType||'movie')+'/'+m.tmdbId:'',
+  m.original,m.runtime,m.seasons,m.planned,m.rewatch,m.overview,m.poster,m.tmdbId?(m.tmdbType||'movie')+'/'+m.tmdbId:'',m.rating?C.fmtRate(m.rating):'',
   (m.posts||[]).slice().sort((a,b)=>String(a.at).localeCompare(String(b.at))).map(p=>`[${p.at.replace('T',' ')}] ${p.text||''}${(p.media||[]).length?` (${p.media.map(x=>x.type==='image'?'foto':x.type==='video'?'vídeo':'áudio').join(', ')})`:''}`).join('\n')])]}
 function fromCSV(rows){if(rows.length<2)throw Error('CSV vazio');const h=rows[0].map(x=>x.trim().toLowerCase());const col=(...n)=>{for(const x of n){const i=h.indexOf(x.toLowerCase());if(i>=0)return i}return-1};
   const K={title:col('Título','Titulo','Name','Nome'),release:col('Ano lançamento','Ano de lançamento','Ano'),who:col('Com quem'),date:col('Data assistida','Data','Assistido em'),dir:col('Diretor / Criador','Diretor','Direção'),fav:col('Favorito'),rew:col('Gostaria de rever'),
     gen:col('Gêneros','Gênero'),lang:col('Idioma original','Idioma'),imp:col('Impressão','Comentário'),where:col('Onde assisti','Onde'),country:col('País'),rec:col('Recomendaria'),pace:col('Ritmo'),status:col('Status'),tags:col('Tags IA','Destaques'),themes:col('Temas'),type:col('Tipo'),tone:col('Tom'),
-    orig:col('Título original'),rt:col('Duração (min)','Duração'),seas:col('Temporadas'),plan:col('Data planejada','Planejado para'),rw:col('Revisto'),over:col('Sinopse'),poster:col('Pôster','Poster','Capa'),tmdb:col('TMDB ID'),posts:col('Postagens')};
+    orig:col('Título original'),rt:col('Duração (min)','Duração'),seas:col('Temporadas'),plan:col('Data planejada','Planejado para'),rw:col('Revisto'),over:col('Sinopse'),poster:col('Pôster','Poster','Capa'),tmdb:col('TMDB ID'),rate:col('Nota','Rating','Avaliação'),posts:col('Postagens')};
   if(K.title<0)throw Error('coluna “Título” não encontrada');
   return rows.slice(1).map(r=>{const g=k=>K[k]>=0?String(r[K[k]]??'').trim():'';if(!g('title'))return null;const date=C.parseDate(g('date')),st=g('status').toLowerCase();
     const status=/abandon/.test(st)?'Abandonado':/assistindo|vendo/.test(st)?'Assistindo':/quero|ver depois|para ver|planej|fila|não assist|nao assist/.test(st)?'Quero ver':(st||date)?'Assistido':'Quero ver';
@@ -161,7 +178,7 @@ function fromCSV(rows){if(rows.length<2)throw Error('CSV vazio');const h=rows[0]
     const posts=g('posts')?g('posts').split('\n').map(l=>{const mm=l.match(/^\[(\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2})\]\s?(.*)$/);return mm?{id:C.uid('p'),at:mm[1].replace(' ','T'),text:mm[2].replace(/\s\((foto|vídeo|áudio)(, (foto|vídeo|áudio))*\)$/,''),media:[]}:null}).filter(Boolean):[];
     return{title:g('title'),release:(g('release').match(/\d{4}/)||[''])[0],withWhom:g('who'),directors:g('dir'),favorite:C.yes(g('fav')),wantRewatch:C.yes(g('rew')),genres:g('gen'),language:g('lang'),notes:g('imp'),where:g('where'),country:g('country'),
       recommend:C.yes(g('rec')),pace:g('pace'),status,watched:status==='Quero ver'?'':date,planned:status==='Quero ver'?(C.parseDate(g('plan'))||date):'',highlights:g('tags'),themes:g('themes'),type:g('type')||'Filme',tone:g('tone'),
-      original:g('orig'),runtime:parseInt(g('rt'))||'',seasons:parseInt(g('seas'))||'',rewatch:C.yes(g('rw')),overview:g('over'),poster:g('poster'),tmdbType:tm?tm[1]:'',tmdbId:tm?tm[2]:'',posts}}).filter(Boolean)}
+      original:g('orig'),runtime:parseInt(g('rt'))||'',seasons:parseInt(g('seas'))||'',rewatch:C.yes(g('rw')),overview:g('over'),poster:g('poster'),tmdbType:tm?tm[1]:'',tmdbId:tm?tm[2]:'',rating:g('rate'),posts}}).filter(Boolean)}
 function legacy(o){return o&&Array.isArray(o.movies)?o.movies:null}
 
 /* ---------- ajustes ---------- */
@@ -186,12 +203,13 @@ const fill_covers={label:'Completar pôsteres e dados',hint:'Busca no catálogo 
 /* ---------- dados iniciais (Notion) ---------- */
 const SEED=JSON.parse(document.getElementById('seed').textContent);
 
-App.init({id:'muv',collection:'movies',otherCollection:'books',otherApp:'Libra',otherNounPl:'livros',storageKey:'muv_filmes_v1',version:'2.2.0',
+App.init({id:'muv',collection:'movies',otherCollection:'books',otherApp:'Libra',otherNounPl:'livros',storageKey:'muv_filmes_v1',version:'2.3.0',
   title:'Muv',libLabel:'Filmes',noun:'filme',Noun:'Filme',nounPl:'filmes',searchPlaceholder:'Título, diretor, gênero, tema…',
   libIcon:'<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v18M16 3v18M4 8h4M4 13h4M4 18h4M16 8h4M16 13h4M16 18h4"/></svg>',
   normal,seed:()=>SEED.map(normal),legacy,mkey,card,row,homeHTML,heroHTML,fichaHTML,actions,formHTML,fill,read,toCSV,fromCSV,settingsTop,settingsExtra,bindSettings,fill_covers,
   searchText:m=>[m.title,m.original,m.directors.join(' '),m.genres.join(' '),m.withWhom,m.where,m.tone.join(' '),m.themes.join(' '),m.highlights.join(' '),m.notes,(m.posts||[]).map(p=>p.text).join(' ')].join(' '),
   filters:[{k:'status',label:'Status',keyOf:m=>[m.status],dot,order:(a,b)=>STATUSES.indexOf(a)-STATUSES.indexOf(b)},
+    {k:'rating',label:'Nota',keyOf:m=>[m.rating?'★ '+C.fmtRate(m.rating):'Sem nota'],order:(a,b)=>{const n=v=>v==='Sem nota'?-1:parseFloat(v.slice(2).replace(',','.'));return n(b)-n(a)}},
     {k:'type',label:'Tipo',keyOf:m=>[m.type||'Filme']},
     {k:'year',label:'Ano assistido',keyOf:m=>[m.watched?m.watched.slice(0,4):'Sem data'],order:(a,b)=>(a==='Sem data')-(b==='Sem data')||b.localeCompare(a)},
     {k:'genre',label:'Gênero',keyOf:m=>m.genres.length?m.genres:['Sem gênero']},
@@ -201,6 +219,7 @@ App.init({id:'muv',collection:'movies',otherCollection:'books',otherApp:'Libra',
     {k:'flags',label:'Marcações',keyOf:m=>[m.favorite&&'Favorito',m.recommend&&'Recomendaria',m.wantRewatch&&'Gostaria de rever',m.rewatch&&'Revisto'].filter(Boolean).concat(m.favorite||m.recommend||m.wantRewatch||m.rewatch?[]:['Sem marcação'])}],
   sorts:[['watched','Assistidos recentes',(x,y)=>String(y.watched||y.planned||'').localeCompare(String(x.watched||x.planned||''))||String(y.added).localeCompare(String(x.added))],
     ['added','Adicionados recentes',(x,y)=>String(y.added).localeCompare(String(x.added))],['fav','Favoritos primeiro',(x,y)=>(y.favorite-x.favorite)||(y.recommend-x.recommend)||String(y.watched).localeCompare(String(x.watched))],
+    ['rating','Maior nota',(x,y)=>(y.rating||0)-(x.rating||0)||String(y.watched).localeCompare(String(x.watched))],
     ['release','Lançamento',(x,y)=>(+y.release||0)-(+x.release||0)],['title','Título A–Z',(x,y)=>x.title.localeCompare(y.title,'pt-BR')]],
   save:()=>App.api.save()});
 

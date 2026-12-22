@@ -59,7 +59,9 @@ public class MainActivity extends Activity {
         w.setStatusBarColor(bg);
         w.setNavigationBarColor(bg);
         w.getDecorView().setBackgroundColor(bg);
-        if (!dark) {
+        // ícones escuros só quando o fundo é claro (o Muv é sempre escuro)
+        boolean lightBg = Color.red(bg) * 299 + Color.green(bg) * 587 + Color.blue(bg) * 114 > 128000;
+        if (lightBg) {
             int f = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
             if (Build.VERSION.SDK_INT >= 26) f |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
             w.getDecorView().setSystemUiVisibility(f);

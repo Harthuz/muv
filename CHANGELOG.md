@@ -1,5 +1,12 @@
 # Changelog
 
+## v2.3.0 — 2026-12-22
+- Visual novo, no estilo diário de cinema: sempre escuro, grade de pôsteres com nota e ♥ embaixo, verde nas estrelas e nos botões principais.
+- Tela inicial com banner do último filme (pôster desfocado ao fundo), **Diário** com dia e mês, carrossel de **Favoritos** e estatísticas em faixa.
+- Página do filme com fundo do pôster, “Dirigido por” e nota em destaque.
+- **Nota de 0 a 5 estrelas, com meias estrelas**: no formulário, e pelos botões **Avaliar** e **Favoritar** direto na página do filme. Novo filtro **Nota**, nova ordenação **Maior nota** e nota média nas estatísticas.
+- CSV com a coluna **Nota**.
+
 ## v2.2.0 — 2026-12-19
 
 **Antes de atualizar** — A assinatura mudou. Exporte o backup completo em ZIP, confira o arquivo e guarde-o fora do app antes de desinstalar. Instale a versão nova e importe o ZIP em Ajustes.

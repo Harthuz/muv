@@ -22,9 +22,8 @@ APP = {
     "name": "Muv",
     "title": "Muv · Filmes e séries",
     "pkg": "com.hernandes.muv",
-    "bg_light": "#f3f2ee",
-    "bg_dark": "#15161a",
-    "extra_css": ":root{--bg:#f3f2ee;--accent:#353b47}@media (prefers-color-scheme:dark){:root{--bg:#15161a;--accent:#cfd3db}}"
+    "bg_light": "#14181c",
+    "bg_dark": "#14181c"
 }
 
 def load_seed():
@@ -42,7 +41,8 @@ def load_seed():
 
 def build_html():
     src = ROOT / "src"
-    css = (src / "core" / "core.css").read_text(encoding="utf-8") + APP["extra_css"]
+    theme = src / (APP["id"] + ".css")  # tema visual próprio do app
+    css = (src / "core" / "core.css").read_text(encoding="utf-8") + (theme.read_text(encoding="utf-8") if theme.exists() else "")
     js = "\n".join((src / p).read_text(encoding="utf-8") for p in ("core/core.js", "core/sync.js", "core/shell.js", APP["id"] + ".js"))
     assert "</script" not in js.lower()
     seed = load_seed()

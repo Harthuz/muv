@@ -14,8 +14,9 @@ function shell(){document.body.insertAdjacentHTML('afterbegin',`
   <div class="chips" id="chips"></div>
   <div class="libmeta"><span id="count"></span><button class="linkbtn hidden" id="clearAll">Limpar filtros</button></div>
   <div id="grid" class="grid"></div><div id="list" class="list hidden"></div></div></main>
+${(cfg.tabs||[]).map(t=>`<main class="view hidden" id="view-${t.id}"><div class="col"><div class="bigbar"><div><div class="eyebrow">${esc(t.eyebrow||cfg.title)}</div><h1>${esc(t.title||t.label)}</h1></div></div><div id="tab-${t.id}"></div></div></main>`).join('')}
 <main class="view hidden" id="view-settings"><div class="col"><div class="bigbar"><div><div class="eyebrow">${esc(cfg.title)}</div><h1>Ajustes</h1></div></div><div id="settings"></div></div></main>
-<nav class="tabbar"><button data-tab="home" class="on">${I.home}<span>Início</span></button><button data-tab="lib">${cfg.libIcon}<span>${esc(cfg.libLabel)}</span></button><button data-tab="settings">${I.gear}<span>Ajustes</span></button></nav>
+<nav class="tabbar"><button data-tab="home" class="on">${I.home}<span>Início</span></button><button data-tab="lib">${cfg.libIcon}<span>${esc(cfg.libLabel)}</span></button>${(cfg.tabs||[]).map(t=>`<button data-tab="${t.id}">${t.icon}<span>${esc(t.label)}</span></button>`).join('')}<button data-tab="settings">${I.gear}<span>Ajustes</span></button></nav>
 <button class="fab" id="fab" aria-label="Novo ${esc(cfg.noun)}">${I.plus}</button>
 <section class="page" id="page-detail"><div class="pagebar"><button class="iconbtn" data-back aria-label="Voltar">${I.back}</button><h2 id="dTitle"></h2><button class="iconbtn" id="dMore" aria-label="Opções">${I.more}</button></div><div class="pagebody col" id="detail"></div></section>
 <section class="page" id="page-edit"><div class="pagebar"><button class="iconbtn" data-back aria-label="Fechar">${I.x}</button><h2 id="eTitle"></h2><button class="save" id="eSave">Salvar</button></div><div class="pagebody col"><form id="editForm" novalidate>${cfg.formHTML}</form></div></section>
@@ -36,7 +37,9 @@ function renderLib(){const sl=cfg.sorts.find(x=>x[0]===sortBy)||cfg.sorts[0];
   C.$('grid').innerHTML=a.length?a.map(cfg.card).join(''):empty;C.$('list').innerHTML=a.length?a.map(cfg.row).join(''):empty;
   C.$('grid').classList.toggle('hidden',viewMode!=='grid');C.$('list').classList.toggle('hidden',viewMode!=='list');C.$('gridBtn').classList.toggle('on',viewMode==='grid');C.$('listBtn').classList.toggle('on',viewMode==='list')}
 function renderHome(){const h=new Date().getHours();C.$('hello').textContent=h<5?'Boa noite':h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';C.$('home').innerHTML=cfg.homeHTML(items,api);C.hydrate(C.$('home'))}
-function render(){renderHome();renderLib();if(C.tab==='settings')renderSettings()}
+const extraTab=id=>(cfg.tabs||[]).find(t=>t.id===id);
+function renderTab(t){const el=C.$('tab-'+t.id);el.innerHTML=t.render(api);C.hydrate(el)}
+function render(){renderHome();renderLib();if(C.tab==='settings')renderSettings();const t=extraTab(C.tab);if(t)renderTab(t)}
 
 /* ---------- detalhe ---------- */
 function openDetail(id,tab){const m=byId(id);if(!m)return;current=id;detailTab=tab||((m.posts||[]).length?'posts':'ficha');drawDetail();const pg=C.$('page-detail');if(!pg.classList.contains('open'))C.openPage(pg)}
@@ -124,8 +127,8 @@ function init(c){cfg=c;C.init(c);shell();for(const f of cfg.filters)filters[f.k]
   let raw=C.ls.get(cfg.storageKey,null);try{items=raw==null?cfg.seed():JSON.parse(raw).map(cfg.normal)}catch{items=cfg.seed()}if(raw==null){items=items.map(cfg.normal);save()}
   sync=collectionSync(cfg,()=>items);
   document.querySelector('.tabbar').onclick=e=>{const b=e.target.closest('[data-tab]');if(b)C.showTab(b.dataset.tab)};
-  C.onTab(t=>{C.$('fab').classList.toggle('hidden',t==='settings');if(t==='settings')renderSettings()});
-  C.$('fab').onclick=()=>openForm(null);
+  C.onTab(t=>{const x=extraTab(t);C.$('fab').classList.toggle('hidden',t==='settings'||!!x&&!x.fab);if(t==='settings')renderSettings();if(x)renderTab(x)});
+  C.$('fab').onclick=()=>{const x=extraTab(C.tab);x&&x.fab?x.fab(api):openForm(null)};
   document.addEventListener('click',e=>{const b=e.target.closest('[data-back]');if(b){C.closePage(b.closest('.page'));return}
     const o=e.target.closest('[data-open]');if(o&&!e.target.closest('#detail')){openDetail(o.dataset.open,o.dataset.tab);return}
     if(o&&e.target.closest('#detail')&&o.dataset.open!==current){openDetail(o.dataset.open)}

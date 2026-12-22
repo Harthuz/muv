@@ -9,7 +9,7 @@
 Registre o que assistiu, com quem e onde, planeje as próximas sessões e guarde impressões em texto, foto, vídeo e áudio.
 
 ![Android 7+](https://img.shields.io/badge/Android-7%2B-353b47?style=flat-square&logo=android&logoColor=white)
-![Versão](https://img.shields.io/badge/vers%C3%A3o-2.2.0-353b47?style=flat-square)
+![Versão](https://img.shields.io/badge/vers%C3%A3o-2.3.0-353b47?style=flat-square)
 ![Offline](https://img.shields.io/badge/funciona-offline-5f7a5c?style=flat-square)
 ![TMDB](https://img.shields.io/badge/dados-TMDB%20%C2%B7%20iTunes-b48a3c?style=flat-square)
 
